@@ -1,0 +1,61 @@
+<%- include('../partials/cabecalho', { titulo }) %>
+
+<h1 class="h3 mb-3"><%= titulo %></h1>
+
+<% if (Object.keys(erros).length) { %>
+  <div class="alert alert-danger" role="alert">Corrija os campos destacados.</div>
+<% } %>
+
+<form class="card border-0 shadow-sm formulario" method="post" action="<%= acao %>">
+  <div class="card-body row g-3">
+    <div class="col-12">
+      <label class="form-label" for="titulo">Título *</label>
+      <input class="form-control <%= erros.titulo ? 'is-invalid' : '' %>" id="titulo" name="titulo" value="<%= valores.titulo %>" maxlength="120" required>
+      <%- include('../partials/erroCampo', { campo: 'titulo' }) %>
+    </div>
+    <div class="col-12">
+      <label class="form-label" for="descricao">Descrição</label>
+      <textarea class="form-control <%= erros.descricao ? 'is-invalid' : '' %>" id="descricao" name="descricao" rows="3" maxlength="1000"><%= valores.descricao %></textarea>
+      <%- include('../partials/erroCampo', { campo: 'descricao' }) %>
+    </div>
+    <div class="col-12 col-md-6">
+      <label class="form-label" for="projeto">Projeto</label>
+      <input class="form-control <%= erros.projeto ? 'is-invalid' : '' %>" id="projeto" name="projeto" value="<%= valores.projeto %>" maxlength="100">
+      <%- include('../partials/erroCampo', { campo: 'projeto' }) %>
+    </div>
+    <div class="col-12 col-md-6">
+      <label class="form-label" for="responsavel">Responsável</label>
+      <input class="form-control <%= erros.responsavel ? 'is-invalid' : '' %>" id="responsavel" name="responsavel" value="<%= valores.responsavel %>" maxlength="100">
+      <%- include('../partials/erroCampo', { campo: 'responsavel' }) %>
+    </div>
+    <div class="col-12 col-md-4">
+      <label class="form-label" for="prioridade">Prioridade</label>
+      <select class="form-select <%= erros.prioridade ? 'is-invalid' : '' %>" id="prioridade" name="prioridade">
+        <% opcoes.prioridades.forEach((item) => { %>
+          <option value="<%= item %>" <%= valores.prioridade === item ? 'selected' : '' %>><%= item %></option>
+        <% }) %>
+      </select>
+      <%- include('../partials/erroCampo', { campo: 'prioridade' }) %>
+    </div>
+    <div class="col-12 col-md-4">
+      <label class="form-label" for="status">Status</label>
+      <select class="form-select <%= erros.status ? 'is-invalid' : '' %>" id="status" name="status">
+        <% opcoes.status.forEach((item) => { %>
+          <option value="<%= item %>" <%= valores.status === item ? 'selected' : '' %>><%= item %></option>
+        <% }) %>
+      </select>
+      <%- include('../partials/erroCampo', { campo: 'status' }) %>
+    </div>
+    <div class="col-12 col-md-4">
+      <label class="form-label" for="prazo">Prazo</label>
+      <input class="form-control <%= erros.prazo ? 'is-invalid' : '' %>" type="date" id="prazo" name="prazo" value="<%= valores.prazo %>">
+      <%- include('../partials/erroCampo', { campo: 'prazo' }) %>
+    </div>
+  </div>
+  <div class="card-footer d-flex gap-2">
+    <button class="btn btn-primary" type="submit"><i class="bi bi-save me-1"></i>Salvar</button>
+    <a class="btn btn-outline-secondary" href="/tarefas">Cancelar</a>
+  </div>
+</form>
+
+<%- include('../partials/rodape') %>

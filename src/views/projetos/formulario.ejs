@@ -1,0 +1,52 @@
+<%- include('../partials/cabecalho', { titulo }) %>
+
+<h1 class="h3 mb-3"><%= titulo %></h1>
+
+<% if (Object.keys(erros).length) { %>
+  <div class="alert alert-danger" role="alert">Corrija os campos destacados.</div>
+<% } %>
+
+<form class="card border-0 shadow-sm formulario" method="post" action="<%= acao %>">
+  <div class="card-body row g-3">
+    <div class="col-12">
+      <label class="form-label" for="nome">Nome *</label>
+      <input class="form-control <%= erros.nome ? 'is-invalid' : '' %>" id="nome" name="nome" value="<%= valores.nome %>" maxlength="100" required>
+      <%- include('../partials/erroCampo', { campo: 'nome' }) %>
+    </div>
+    <div class="col-12">
+      <label class="form-label" for="descricao">Descrição</label>
+      <textarea class="form-control <%= erros.descricao ? 'is-invalid' : '' %>" id="descricao" name="descricao" rows="3" maxlength="1000"><%= valores.descricao %></textarea>
+      <%- include('../partials/erroCampo', { campo: 'descricao' }) %>
+    </div>
+    <div class="col-12 col-md-8">
+      <label class="form-label" for="responsavel">Responsável</label>
+      <input class="form-control <%= erros.responsavel ? 'is-invalid' : '' %>" id="responsavel" name="responsavel" value="<%= valores.responsavel %>" maxlength="100">
+      <%- include('../partials/erroCampo', { campo: 'responsavel' }) %>
+    </div>
+    <div class="col-12 col-md-4">
+      <label class="form-label" for="status">Status</label>
+      <select class="form-select <%= erros.status ? 'is-invalid' : '' %>" id="status" name="status">
+        <% opcoes.status.forEach((item) => { %>
+          <option value="<%= item %>" <%= valores.status === item ? 'selected' : '' %>><%= item %></option>
+        <% }) %>
+      </select>
+      <%- include('../partials/erroCampo', { campo: 'status' }) %>
+    </div>
+    <div class="col-12 col-md-6">
+      <label class="form-label" for="dataInicio">Data de início</label>
+      <input class="form-control <%= erros.dataInicio ? 'is-invalid' : '' %>" type="date" id="dataInicio" name="dataInicio" value="<%= valores.dataInicio %>">
+      <%- include('../partials/erroCampo', { campo: 'dataInicio' }) %>
+    </div>
+    <div class="col-12 col-md-6">
+      <label class="form-label" for="dataFim">Data de término</label>
+      <input class="form-control <%= erros.dataFim ? 'is-invalid' : '' %>" type="date" id="dataFim" name="dataFim" value="<%= valores.dataFim %>">
+      <%- include('../partials/erroCampo', { campo: 'dataFim' }) %>
+    </div>
+  </div>
+  <div class="card-footer d-flex gap-2">
+    <button class="btn btn-primary" type="submit"><i class="bi bi-save me-1"></i>Salvar</button>
+    <a class="btn btn-outline-secondary" href="/projetos">Cancelar</a>
+  </div>
+</form>
+
+<%- include('../partials/rodape') %>

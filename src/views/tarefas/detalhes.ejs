@@ -1,0 +1,26 @@
+<%- include('../partials/cabecalho', { titulo: registro.titulo }) %>
+
+<h1 class="h3 mb-3">Detalhes da tarefa</h1>
+
+<div class="card border-0 shadow-sm formulario">
+  <div class="card-body">
+    <dl class="row mb-0">
+      <dt class="col-sm-3">Título</dt><dd class="col-sm-9"><%= registro.titulo %></dd>
+      <dt class="col-sm-3">Descrição</dt><dd class="col-sm-9 texto-longo"><%= registro.descricao || '—' %></dd>
+      <dt class="col-sm-3">Projeto</dt><dd class="col-sm-9"><%= registro.projeto || '—' %></dd>
+      <dt class="col-sm-3">Responsável</dt><dd class="col-sm-9"><%= registro.responsavel || '—' %></dd>
+      <dt class="col-sm-3">Prioridade</dt><dd class="col-sm-9"><span class="badge text-bg-<%= corDe(registro.prioridade) %>"><%= registro.prioridade %></span></dd>
+      <dt class="col-sm-3">Status</dt><dd class="col-sm-9"><span class="badge text-bg-<%= corDe(registro.status) %>"><%= registro.status %></span></dd>
+      <dt class="col-sm-3">Prazo</dt>
+      <dd class="col-sm-9">
+        <%= formatarData(registro.prazo) %>
+        <% if (estaAtrasada(registro)) { %><span class="badge text-bg-danger">Atrasada</span><% } %>
+      </dd>
+      <dt class="col-sm-3">Cadastrado em</dt><dd class="col-sm-9"><%= formatarDataHora(registro.createdAt) %></dd>
+      <dt class="col-sm-3">Atualizado em</dt><dd class="col-sm-9 mb-0"><%= formatarDataHora(registro.updatedAt) %></dd>
+    </dl>
+  </div>
+  <%- include('../partials/acoesDetalhes', { url: `/tarefas/${registro.id}`, rotulo: registro.titulo, voltar: '/tarefas' }) %>
+</div>
+
+<%- include('../partials/rodape') %>

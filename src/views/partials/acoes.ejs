@@ -1,0 +1,7 @@
+<div class="d-inline-flex gap-1">
+  <a class="btn btn-sm btn-outline-secondary" href="<%= url %>" title="Visualizar" aria-label="Visualizar <%= rotulo %>"><i class="bi bi-eye"></i></a>
+  <a class="btn btn-sm btn-outline-primary" href="<%= url %>/editar" title="Editar" aria-label="Editar <%= rotulo %>"><i class="bi bi-pencil"></i></a>
+  <form method="post" action="<%= url %>?_method=DELETE" data-confirmar="Excluir “<%= rotulo %>”? Esta ação não pode ser desfeita.">
+    <button class="btn btn-sm btn-outline-danger" type="submit" title="Excluir" aria-label="Excluir <%= rotulo %>"><i class="bi bi-trash"></i></button>
+  </form>
+</div>

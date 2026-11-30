@@ -1,0 +1,56 @@
+<%- include('../partials/cabecalho', { titulo: 'Projetos' }) %>
+
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+  <h1 class="h3 mb-0">Projetos</h1>
+  <a class="btn btn-primary" href="/projetos/novo"><i class="bi bi-plus-lg me-1"></i>Novo projeto</a>
+</div>
+
+<form class="card border-0 shadow-sm card-body mb-3" method="get" action="/projetos" role="search">
+  <div class="row g-2 align-items-end">
+    <div class="col-12 col-md">
+      <label class="form-label" for="busca">Pesquisar</label>
+      <input class="form-control" type="search" id="busca" name="busca" value="<%= filtros.busca %>" placeholder="Nome, descrição ou responsável">
+    </div>
+    <div class="col-12 col-md-3">
+      <label class="form-label" for="status">Status</label>
+      <select class="form-select" id="status" name="status">
+        <option value="">Todos</option>
+        <% opcoes.status.forEach((item) => { %>
+          <option value="<%= item %>" <%= filtros.status === item ? 'selected' : '' %>><%= item %></option>
+        <% }) %>
+      </select>
+    </div>
+    <div class="col-12 col-md-auto d-flex gap-2">
+      <button class="btn btn-primary" type="submit"><i class="bi bi-search me-1"></i>Filtrar</button>
+      <a class="btn btn-outline-secondary" href="/projetos">Limpar</a>
+    </div>
+  </div>
+</form>
+
+<div class="card border-0 shadow-sm">
+  <div class="table-responsive">
+    <table class="table table-hover align-middle mb-0">
+      <thead>
+        <tr><th>Nome</th><th class="d-none d-md-table-cell">Responsável</th><th class="d-none d-sm-table-cell">Status</th><th class="d-none d-xl-table-cell">Início</th><th class="d-none d-lg-table-cell">Término</th><th class="text-end">Ações</th></tr>
+      </thead>
+      <tbody>
+        <% registros.forEach((projeto) => { %>
+          <tr>
+            <td><%= projeto.nome %></td>
+            <td class="d-none d-md-table-cell"><%= projeto.responsavel || '—' %></td>
+            <td class="d-none d-sm-table-cell"><span class="badge text-bg-<%= corDe(projeto.status) %>"><%= projeto.status %></span></td>
+            <td class="d-none d-xl-table-cell"><%= formatarData(projeto.dataInicio) %></td>
+            <td class="d-none d-lg-table-cell"><%= formatarData(projeto.dataFim) %></td>
+            <td class="text-end text-nowrap"><%- include('../partials/acoes', { url: `/projetos/${projeto.id}`, rotulo: projeto.nome }) %></td>
+          </tr>
+        <% }) %>
+        <% if (!registros.length) { %>
+          <tr><td colspan="6" class="text-center text-secondary py-4">Nenhum projeto encontrado.</td></tr>
+        <% } %>
+      </tbody>
+    </table>
+  </div>
+  <div class="card-footer bg-white small text-secondary">Registros exibidos: <%= registros.length %></div>
+</div>
+
+<%- include('../partials/rodape') %>
